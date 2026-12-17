@@ -26,6 +26,25 @@ hard filters and slot-conflict query, `excel` import helpers).
 
 ## Tests
 
+- `GET /health`
+- `GET /matching-queue`
+- `PATCH /elderly-clients/{elderly_id}/matching-profile`
+- `POST /trips/{trip_id}/assessment`
+- `GET /trips/{trip_id}/escort-suggestions?limit=3`
+- `GET /trips/{trip_id}/escort-options`
+- `POST /trips/{trip_id}/confirm-escort`
+- `POST /trips/{trip_id}/cancel-assignment`
+- `GET /schedule`
+- `GET /schedule/day?service_date=YYYY-MM-DD`
+- `POST /schedule/optimise`
+- `PUT /schedule/plans/{plan_id}`
+- `DELETE /schedule/appointments/{trip_id}`
+- `PATCH /schedule/appointments/{trip_id}/return-ready`
+- `GET /registry/patients`
+- `GET /registry/patients/{patient_id}`
+- `POST /registry/patients`
+- `PUT /registry/patients/{patient_id}`
+- `POST /registry/import` (multipart `.xlsx` upload, same 26-column mapping as the demo importer)
 Each service, the shared lib and `scripts/` are tested separately, e.g. from `backend/`:
 
 ```bash
@@ -40,3 +59,6 @@ pytest scripts
 - Re-running the importer updates clients and escorts and avoids creating duplicate trips.
 - The services connect directly to Supabase Postgres. Do not commit `.env` or the database password; `.dockerignore` keeps it out of images.
 - Enable Row Level Security and add authenticated-admin policies before connecting direct Supabase browser CRUD in the frontend.
+- For the matching-only demo, run `python -m scripts.prepare_matching_demo` after importing the workbooks to assess pending escort-required trips and populate the matching queue.
+- Vehicle scheduling uses OR-Tools with two seeded vehicles (`PC2345L` and `PC8213U`). Add `MAPBOX_ACCESS_TOKEN` to `backend/.env` for road travel times. Without it, the UI explicitly labels allocations as local prototype estimates.
+- The day scheduler uses the appointment's own pickup address. It never falls back to the patient's registry address.

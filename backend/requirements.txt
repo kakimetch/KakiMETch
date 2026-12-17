@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+python-dotenv
+psycopg2-binary
+openpyxl
+python-multipart
+pytest
+httpx
+ortools
