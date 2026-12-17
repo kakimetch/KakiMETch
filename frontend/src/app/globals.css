@@ -1736,7 +1736,7 @@ input::placeholder {
 
 .return-ready-control {
   display: grid;
-  grid-template-columns: 17px auto 92px 1fr;
+  grid-template-columns: 17px auto max-content 1fr;
   align-items: center;
   gap: 7px;
   color: var(--muted);
@@ -1763,6 +1763,7 @@ input::placeholder {
   gap: 8px 12px;
   padding-top: 11px;
   border-top: 1px solid var(--line);
+  color: var(--muted);
   font-size: 0.78rem;
 }
 

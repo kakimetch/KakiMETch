@@ -512,16 +512,26 @@ function AppointmentCard({
       </div>
       <div className="route-card-route">
         <p>
-          <Clock3 size={16} /> Pickup{" "}
-          <strong>{formatTime(assignment?.outbound_pickup_at ?? null)}</strong>
+          <Clock3 size={16} />
+          <span>
+            Pickup{" "}
+            <strong>
+              {formatTime(assignment?.outbound_pickup_at ?? null)}
+            </strong>
+          </span>
         </p>
         <p>
           <MapPin size={16} /> {appointment.pickup_address ?? "Pickup missing"}
         </p>
         <p>
-          <Clock3 size={16} /> Hospital by{" "}
-          <strong>{formatTime(assignment?.outbound_dropoff_at ?? null)}</strong>{" "}
-          · appointment {formatTime(appointment.appt_time)}
+          <Clock3 size={16} />
+          <span>
+            Hospital by{" "}
+            <strong>
+              {formatTime(assignment?.outbound_dropoff_at ?? null)}
+            </strong>{" "}
+            · appointment {formatTime(appointment.appt_time)}
+          </span>
         </p>
         <p>
           <MapPin size={16} /> {appointment.destination}
@@ -545,7 +555,13 @@ function AppointmentCard({
       </div>
       <div className="route-card-footer">
         <span
-          className={appointment.escort_name ? "escort-ready" : "escort-needed"}
+          className={
+            appointment.escort_name
+              ? "escort-ready"
+              : appointment.escort_required
+                ? "escort-needed"
+                : undefined
+          }
         >
           <UserRound size={15} />{" "}
           {appointment.escort_name ??
