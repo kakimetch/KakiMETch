@@ -64,6 +64,7 @@ For each accepted appointment, the optimiser creates an outbound pickup and hosp
 - Both stops must be assigned to the same vehicle.
 - The patient must reach the destination no later than 15 minutes before the appointment.
 - The earliest permitted arrival is 60 minutes before the appointment.
+- A patient may spend at most 30 minutes longer in the vehicle than the direct drive. The same limit applies to return journeys.
 - Outbound journeys are mandatory. The optimiser may not drop an outbound journey to obtain a cheaper route.
 - If no combination of the available vehicles can satisfy every outbound arrival window, optimisation fails with a visible no-feasible-route message instead of producing a late schedule.
 

@@ -9,6 +9,9 @@ from ortools.constraint_solver import pywrapcp, routing_enums_pb2
 
 from app.services.travel_time_service import LH_SERVICE_CENTRE, TravelTimeProvider
 
+# How much longer than the direct drive a patient may spend in the vehicle.
+MAX_DETOUR_MINUTES = 30
+
 
 def minutes(value: time) -> int:
     return value.hour * 60 + value.minute
@@ -174,6 +177,11 @@ def optimise_routes(
         routing.solver().Add(
             time_dimension.CumulVar(pickup_index)
             <= time_dimension.CumulVar(dropoff_index)
+        )
+        routing.solver().Add(
+            time_dimension.CumulVar(dropoff_index)
+            - time_dimension.CumulVar(pickup_index)
+            <= travel_minutes[pickup_node][dropoff_node] + MAX_DETOUR_MINUTES
         )
 
     def load_callback(index: int) -> int:
